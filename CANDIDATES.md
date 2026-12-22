@@ -1,10 +1,18 @@
-# Candidates — Funniest One-Line Excuse for Forgetting to Reply
+# Candidates and gate
 
-Method (copywriter): 20 candidates written fast, winners expected in
-15-25 range, clarity over cleverness, then a 5-pass edit (structure,
-cuts, clarity, voice read-aloud, power). Gate (eval-frameworks):
-criterion-sliced head-to-head, never aggregate-only — humor first,
-then originality, then clarity, then relatability, per RULES.txt.
+How the line was picked, in the order the judge weighs it.
+
+Drafting followed the copywriter skill: write twenty candidates
+fast instead of polishing the first idea, because the strong ones
+tend to hide late in the list; keep clarity ahead of cleverness;
+then edit in separate passes for structure, cuts, clarity, voice
+(read aloud), and power. The gate followed eval-frameworks:
+compare head to head, slice by criterion, never hide a weak slice
+inside an average. Criteria, most important first: a one-line
+excuse for forgetting to reply; humor through surprise or a twist;
+originality; clarity in one read; relatability.
+
+## The twenty
 
 1. I replied in my head so confidently my thumbs filed it as sent and took the rest of the day off.
 2. I opened your text, crafted the perfect reply, then got distracted applauding myself and never pressed send.
@@ -27,16 +35,26 @@ then originality, then clarity, then relatability, per RULES.txt.
 19. I read it, nodded at my phone, and trusted the nod to travel by Bluetooth.
 20. I set your text aside for a proper reply, then gave it the full archival treatment.
 
-## Head-to-head gate (sliced, humor > originality > clarity > relatability)
+## Head-to-head, sliced by criterion
 
-- #1 vs #18: #18 is more original (museum exhibit), #1 is funnier on
-  first read — thumbs filing paperwork and clocking out is a concrete
-  scene with a second punch. Humor is criterion 2, originality 3, so
-  #1 wins unless originality differs by much more; it doesn't.
-- #1 vs #14: #14 is clean and relatable but the twist (rescheduling)
-  is a stock self-deprecation shape. #1 wins humor and originality.
-- #1 vs #19: #19 is tight, but nod-by-Bluetooth is a familiar tech
-  gag. #1 wins originality, ties clarity.
-- #18 vs #14: #18 wins originality; runner-up.
+- Number 1 against 18: the museum exhibit is the more original
+  image, but number 1 is funnier on first read -- thumbs filing
+  paperwork, then clocking out, is a scene with a second punch.
+  Humor outranks originality, and the originality gap is not large
+  enough to overturn it.
+- Number 1 against 14: the smarter self who keeps rescheduling is
+  clean and relatable, yet the shape is familiar self-deprecation.
+  Number 1 wins humor and originality.
+- Number 1 against 19: the Bluetooth nod is tight, but it is a
+  well-worn tech gag. Number 1 wins originality and ties clarity.
+- Number 18 against 14: the museum line takes originality and is
+  the runner-up.
 
-Winner: #1, after the second editing pass in main.py (see below).
+## Winner, after the second editing pass
+
+Reading number 1 aloud exposed two faults: the run-on stumbled
+after "confidently", and "took the rest of the day off" broke the
+office metaphor the filing beat sets up. The shipped line adds
+"that" and lets the thumbs clock out instead:
+
+I replied in my head so confidently that my thumbs filed it as sent and clocked out for the day.
