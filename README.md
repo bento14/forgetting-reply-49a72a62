@@ -5,7 +5,8 @@
 [![reward](https://make.fun/badge/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62/bento14/forgetting-reply-49a72a62/reward.svg)](https://make.fun/competitions/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)
 
 Entry for the make.fun bounty
-[Funniest One-Line Excuse for Forgetting to Reply](https://make.fun/competitions/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62).
+[Funniest One-Line Excuse for Forgetting to Reply](https://make.fun/competitions/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)
+([bounty page](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)).
 
 ## The entry
 
