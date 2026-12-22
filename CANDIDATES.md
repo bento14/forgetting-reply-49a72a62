@@ -1,60 +1,66 @@
-# Candidates and gate
+# Candidates v2 — Funniest One-Line Excuse for Forgetting to Reply
 
-How the line was picked, in the order the judge weighs it.
+## 3x analysis (before building)
+1. Criteria/judge: RULES.txt fresh kit — single sentence that could sit
+   in a thread, <=200 chars gate; humor (surprise/specificity/twist) >
+   originality > clarity > relatability, pairwise, no ties.
+2. Winning pattern / differentiation: round-2 board around v1
+   (3114/4195) is a saturated cluster — "Filed under 'sent' in the
+   shower", "Stamped 'Sent' in My Head", "Marked Sent in the Shower",
+   "Filed Under Sent". Mental-reply / filed-as-sent / shower / nod
+   angles are spent. v2 must leave that cluster entirely: a concrete
+   wrong-place scene with a second punch.
+3. v1 weakness: "I replied in my head so confidently that my thumbs
+   filed it as sent and clocked out for the day." Cute office metaphor,
+   but the premise is the field's most common one; rank fell
+   2497/3894 -> 3114/4195 as the field grew.
 
-Drafting followed the copywriter skill: write twenty candidates
-fast instead of polishing the first idea, because the strong ones
-tend to hide late in the list; keep clarity ahead of cleverness;
-then edit in separate passes for structure, cuts, clarity, voice
-(read aloud), and power. The gate followed eval-frameworks:
-compare head to head, slice by criterion, never hide a weak slice
-inside an average. Criteria, most important first: a one-line
-excuse for forgetting to reply; humor through surprise or a twist;
-originality; clarity in one read; relatability.
+Method (copywriter): 25 candidates, winners hide in 15-25, clarity
+over cleverness, 5-pass edit. Gate (eval-frameworks): criterion-sliced
+head-to-head, never aggregate-only.
 
-## The twenty
+1. I opened your text to reply, saw my own typing dots from yesterday, and treated them like a do-not-disturb sign from past me.
+2. I saved your text for a proper reply, then promoted it to the folder with my tax receipts: important, untouched, growing interest.
+3. I typed the reply into my grocery list, so somewhere between eggs and oat milk is a heartfelt "sorry, just saw this."
+4. I meant to reply after one quick scroll, and now I know a stranger's wedding, his dog's birthday, and not why I opened my phone.
+5. I left it unread as a reminder, then cleared the notification badge like I was tidying evidence.
+6. I drafted the reply in my notes app, edited it twice, and published it to an audience of exactly me.
+7. I waited until I had something interesting to say, then my life filed for an extension.
+8. I read it while holding a hot pan, chose survival, and by dinner the reply had cooled into archaeology.
+9. I put my phone on Do Not Disturb to focus, and it worked so well I forgot people existed outside my spreadsheet.
+10. I screenshotted your text so I would not forget, then buried it under 400 screenshots of things I also swore I would remember.
+11. I answered in the car at a red light, out loud, with hand gestures, to a passenger who was just my groceries.
+12. I kept your message unread for motivation, then avoided my inbox like it owed me money.
+13. I typed "haha sorry just saw this" so early that sending it now would expose the whole operation.
+14. I saw it, decided you could wait five minutes, and then my pride refused to admit five minutes had become a lifestyle.
+15. I opened the thread, got intimidated by how long your message was, and went to train for it like a marathon.
+16. Your text needed a thoughtful reply, so I scheduled a meeting with myself and we both no-showed.
+17. I meant to answer after charging my phone, then watched it hit 100% and felt we had both earned a rest.
+18. I left you on read because answering meant admitting I had seen it during the three hours I claimed to be "so busy" online.
+19. I set a reminder for 6pm, snoozed it with the confidence of a man defusing a bomb, and woke up in a new calendar month.
+20. I saw your text while brushing my teeth, planned a reply with toothpaste on my chin, and rinsed away the entire plan.
+21. I kept meaning to reply when I was not in a towel, and somehow my whole week became towel-adjacent.
+22. I opened your text, panicked at the paragraph, and replied to three easier people first to build up strength.
+23. I treated your message like a houseplant: looked at it daily, meant well, and somehow it still wilted.
+24. I read your text in the elevator, nodded at the doors, and trusted the building to deliver my answer.
+25. I wrote the reply on a sticky note, stuck it to my fridge, and now the fridge knows more about us than you do.
 
-1. I replied in my head so confidently my thumbs filed it as sent and took the rest of the day off.
-2. I opened your text, crafted the perfect reply, then got distracted applauding myself and never pressed send.
-3. Your text arrived while I was holding groceries, a door, and my last brain cell; the brain cell dropped first.
-4. I read it, said "two minutes," and my brain treated that as a legally binding two-day snooze.
-5. I typed a reply, deleted it for sounding weird, then spent three days recovering from the edit.
-6. My phone was at 1%, so I saved the battery for emergencies and spent it watching a raccoon wash grapes.
-7. I saw your message in the shower, answered out loud, and assumed the shampoo bottle would pass it on.
-8. I left you on read because my cat sat on my phone and promoted herself to head of communications.
-9. I meant to reply, but I opened the app, saw 47 notifications, and chose witness protection.
-10. I drafted three replies, picked none, and let the drafts hold a meeting without me.
-11. Your text came during my nap, and dream-me replied with great enthusiasm and zero evidence.
-12. I put my phone down to be present, then was so present I forgot the past existed.
-13. I read your text at a red light, promised myself I'd reply at home, and home had snacks.
-14. I was waiting for a smarter version of me to answer, and he keeps rescheduling.
-15. I answered with a thumbs-up in my mind, which apparently doesn't sync.
-16. My reminder said "reply later," so I obeyed it so faithfully that later became a lifestyle.
-17. I didn't forget you; I forgot that thinking "oh nice" isn't a messaging feature.
-18. I left your text unread so I'd remember, then visited it daily like a museum exhibit I wasn't allowed to touch.
-19. I read it, nodded at my phone, and trusted the nod to travel by Bluetooth.
-20. I set your text aside for a proper reply, then gave it the full archival treatment.
+## Head-to-head gate (sliced: humor > originality > clarity > relatability)
+- #3 vs #10: #10 is relatable, but screenshot-to-remember is a known
+  shape; #3's wrong-place scene (eggs / oat milk) plus the quoted
+  apology inside the excuse is a second, meta punch. #3 wins humor
+  and originality.
+- #3 vs #22: #22 is petty and clear, but "paragraph panic" is a
+  familiar confession; #3 is more specific and visual. #3 wins
+  originality, ties clarity.
+- #3 vs #4: #4 has specificity (wedding, dog's birthday) but runs
+  long and the twist is the stock doomscroll. #3 wins clarity.
+- #3 vs v1: v1 sits in the saturated filed-as-sent cluster proven by
+  the round-2 neighbours; #3 leaves it entirely, with a concrete
+  scene and a quoted punchline. v2 wins humor, originality, clarity.
 
-## Head-to-head, sliced by criterion
-
-- Number 1 against 18: the museum exhibit is the more original
-  image, but number 1 is funnier on first read -- thumbs filing
-  paperwork, then clocking out, is a scene with a second punch.
-  Humor outranks originality, and the originality gap is not large
-  enough to overturn it.
-- Number 1 against 14: the smarter self who keeps rescheduling is
-  clean and relatable, yet the shape is familiar self-deprecation.
-  Number 1 wins humor and originality.
-- Number 1 against 19: the Bluetooth nod is tight, but it is a
-  well-worn tech gag. Number 1 wins originality and ties clarity.
-- Number 18 against 14: the museum line takes originality and is
-  the runner-up.
-
-## Winner, after the second editing pass
-
-Reading number 1 aloud exposed two faults: the run-on stumbled
-after "confidently", and "took the rest of the day off" broke the
-office metaphor the filing beat sets up. The shipped line adds
-"that" and lets the thumbs clock out instead:
-
-I replied in my head so confidently that my thumbs filed it as sent and clocked out for the day.
+Winner: #3, after the second editing pass in main.py: "somewhere"
+cut (filler), "is a heartfelt" -> "sits my heartfelt" (deadpan verb,
+possessive makes the apology personally owed), read aloud clean.
+Final (114 chars): I typed the reply into my grocery list, so between
+the eggs and oat milk sits my heartfelt "sorry, just saw this."
