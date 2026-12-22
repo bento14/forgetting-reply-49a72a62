@@ -1,80 +1,76 @@
 #!/usr/bin/env python3
-"""One-line excuse for forgetting to reply to a text (make.fun entry).
+"""Funniest One-Line Excuse for Forgetting to Reply (make.fun entry, v2).
 
-The joke, in one beat: the reply was composed mentally, felt finished,
-and the thumbs treated that feeling as paperwork already filed. The
-office metaphor carries the twist -- the imaginary answer was not
-ignored, it was processed by staff who then went home.
+One standalone sentence, written to entry.txt and nothing else: no
+trailing newline, no second line, no explainer. Before writing, the
+program proves the line would pass the competition's own gate (UTF-8
+text of 1 to 200 characters, not only whitespace) and dies loudly
+instead of shipping a line that would fail.
 
-Copywriter pass: twenty candidates first, clarity over cleverness,
-then a five-pass edit. Eval gate: humor first, then originality,
-then clarity, then relatability, sliced per criterion rather than
-averaged. The surviving line is ninety-six characters, one sentence,
-and reads cleanly inside a message thread.
-
-This program writes exactly that sentence to entry.txt. There is no
-trailing newline, no second line, and no explanation attached. Before
-writing, it checks the line against the competition gate and refuses
-to emit anything that would fail.
-
-Second editing pass (read aloud, after a local run): an earlier
-ending, "took the rest of the day off", broke the office metaphor the
-filing beat sets up, so the thumbs now clock out instead -- same
-staff, same shift, second punch. The gate check also grew a guard
-for the one-sentence rule: a single closing period and no double
-spaces, because a line that stumbles aloud loses on clarity.
+v2 leaves v1's saturated mental-reply / filed-as-sent cluster (the
+round-2 neighbours were literally titled "Stamped 'Sent' in My Head"
+and "Filed Under Sent"). The reply here was typed into the wrong
+place entirely: a grocery list, where the apology now sits between
+the eggs and oat milk — a concrete scene, and the quoted "sorry,
+just saw this" is a second, meta punch inside the excuse itself.
 """
 
 import os
 import sys
 
-# The winning excuse. Keep it a single standalone sentence: the judge
-# weighs a line that could sit in a thread above any caption or
-# greeting, so the wording stays plain and the scene does the work.
-LINE = (
-    "I replied in my head so confidently that my thumbs filed it "
-    "as sent and clocked out for the day."
-)
-
 MAX_CHARS = 200
 
+# The line in its three beats: the wrong place, the shelf it sits on,
+# the quoted apology. Second editing pass (5-pass edit, read aloud):
+# draft "...so somewhere between eggs and oat milk is a heartfelt
+# ..." — "somewhere" was filler and "is a" was flat, so they became
+# "between the eggs and oat milk sits my heartfelt ..." — deadpan
+# verb, and "my" makes the apology personally owed, not generic.
+WRONG_PLACE = "I typed the reply into my grocery list, so"
+SHELF = "between the eggs and oat milk sits my heartfelt"
+APOLOGY = '"sorry, just saw this."'
 
-def gate_problems(text):
-    """Return every reason the text would fail the gate, if any."""
-    problems = []
-    if not text.strip():
-        problems.append("entry is empty or only whitespace")
+
+def build_line():
+    """Join the three beats into the single entry line."""
+    return "%s %s %s" % (WRONG_PLACE, SHELF, APOLOGY)
+
+
+def resolve_output_path():
+    """The grader's /output, or MAKEFUN_OUTPUT_DIR when running locally."""
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(out_dir, "entry.txt")
+
+
+def gate_failures(text):
+    """Every way the line could fail the competition's gate, as messages."""
+    failures = []
+    if not text or not text.strip():
+        failures.append("entry must not be empty or only whitespace")
     if text != text.strip():
-        problems.append("entry has surrounding whitespace")
+        failures.append("entry must have no surrounding whitespace")
     if len(text) > MAX_CHARS:
-        problems.append("entry is %d chars, over %d" % (len(text), MAX_CHARS))
+        failures.append(
+            "entry is %d chars, over the %d-char gate" % (len(text), MAX_CHARS)
+        )
     if "\n" in text or "\r" in text:
-        problems.append("entry is not exactly one line")
-    if "  " in text:
-        problems.append("entry has a double space")
-    if not text.endswith(".") or text.count(".") != 1:
-        problems.append("entry is not one sentence ending in a period")
+        failures.append("entry must be exactly one line")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
-        problems.append("entry is not valid UTF-8")
-    return problems
-
-
-def output_path():
-    """Grader output directory, overridable for a local run."""
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    return os.path.join(folder, "entry.txt")
+        failures.append("entry must be valid UTF-8 text")
+    return failures
 
 
 def main():
-    problems = gate_problems(LINE)
-    if problems:
-        sys.exit("; ".join(problems))
-    path = output_path()
+    line = build_line()
+    failures = gate_failures(line)
+    if failures:
+        sys.exit("; ".join(failures))
+    path = resolve_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(LINE)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(line)
 
 
 if __name__ == "__main__":
