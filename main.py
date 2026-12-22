@@ -62,9 +62,30 @@ def gate_failures(text):
     return failures
 
 
+def shape_failures(text):
+    """Finisher revision: prove the joke's shape, not just the gate.
+
+    The gate would pass any 200 characters; the entry only works as
+    one sentence whose quoted apology closes it. Check that shape so
+    a future edit to a beat cannot silently break the punchline:
+    balanced quotes, single spacing, and the apology last.
+    """
+    failures = []
+    if text.count('"') != 2:
+        failures.append("entry must carry exactly one quoted apology")
+    if "  " in text:
+        failures.append("entry must use single spacing throughout")
+    if not text.endswith(APOLOGY):
+        failures.append("entry must end on the quoted apology")
+    for beat in (WRONG_PLACE, SHELF, APOLOGY):
+        if beat not in text:
+            failures.append("entry is missing a beat: %r" % beat)
+    return failures
+
+
 def main():
     line = build_line()
-    failures = gate_failures(line)
+    failures = gate_failures(line) + shape_failures(line)
     if failures:
         sys.exit("; ".join(failures))
     path = resolve_output_path()
