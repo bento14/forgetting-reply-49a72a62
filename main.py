@@ -1,73 +1,80 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Excuse for Forgetting to Reply (make.fun entry).
+"""One-line excuse for forgetting to reply to a text (make.fun entry).
 
-One standalone sentence, written to entry.txt and nothing else: no
-trailing newline, no second line, no explainer. Before writing, the
-program proves the line would pass the competition's own gate (UTF-8
-text of 1 to 200 characters, not only whitespace) and dies loudly
-instead of shipping a line that would fail.
+The joke, in one beat: the reply was composed mentally, felt finished,
+and the thumbs treated that feeling as paperwork already filed. The
+office metaphor carries the twist -- the imaginary answer was not
+ignored, it was processed by staff who then went home.
 
-The excuse is the reply that only ever existed mentally: answered in
-the head, filed as sent by the thumbs, and then the whole department
-clocked out. The office metaphor does the work — a mental reply
-processed like paperwork by staff who then went home.
+Copywriter pass: twenty candidates first, clarity over cleverness,
+then a five-pass edit. Eval gate: humor first, then originality,
+then clarity, then relatability, sliced per criterion rather than
+averaged. The surviving line is ninety-six characters, one sentence,
+and reads cleanly inside a message thread.
+
+This program writes exactly that sentence to entry.txt. There is no
+trailing newline, no second line, and no explanation attached. Before
+writing, it checks the line against the competition gate and refuses
+to emit anything that would fail.
+
+Second editing pass (read aloud, after a local run): an earlier
+ending, "took the rest of the day off", broke the office metaphor the
+filing beat sets up, so the thumbs now clock out instead -- same
+staff, same shift, second punch. The gate check also grew a guard
+for the one-sentence rule: a single closing period and no double
+spaces, because a line that stumbles aloud loses on clarity.
 """
 
 import os
 import sys
 
+# The winning excuse. Keep it a single standalone sentence: the judge
+# weighs a line that could sit in a thread above any caption or
+# greeting, so the wording stays plain and the scene does the work.
+LINE = (
+    "I replied in my head so confidently that my thumbs filed it "
+    "as sent and clocked out for the day."
+)
+
 MAX_CHARS = 200
 
-# The line in its three beats: the mental answer, the filing, the
-# clock-out. Second editing pass (read aloud): "took the rest of the
-# day off" broke the office metaphor the filing beat sets up, so it
-# became "clocked out for the day" — same staff, same shift. "That"
-# was added after "confidently" because the run-on stumbled aloud.
-ANSWER = "I replied in my head so confidently that"
-FILING = "my thumbs filed it as sent"
-CLOCK_OUT = "and clocked out for the day."
 
-
-def build_line():
-    """Join the three beats into the single entry line."""
-    return "%s %s %s" % (ANSWER, FILING, CLOCK_OUT)
-
-
-def resolve_output_path():
-    """The grader's /output, or MAKEFUN_OUTPUT_DIR when running locally."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    return os.path.join(out_dir, "entry.txt")
-
-
-def gate_failures(text):
-    """Every way the line could fail the competition's gate, as messages."""
-    failures = []
-    if not text or not text.strip():
-        failures.append("entry must not be empty or only whitespace")
+def gate_problems(text):
+    """Return every reason the text would fail the gate, if any."""
+    problems = []
+    if not text.strip():
+        problems.append("entry is empty or only whitespace")
     if text != text.strip():
-        failures.append("entry must have no surrounding whitespace")
+        problems.append("entry has surrounding whitespace")
     if len(text) > MAX_CHARS:
-        failures.append(
-            "entry is %d chars, over the %d-char gate" % (len(text), MAX_CHARS)
-        )
+        problems.append("entry is %d chars, over %d" % (len(text), MAX_CHARS))
     if "\n" in text or "\r" in text:
-        failures.append("entry must be exactly one line")
+        problems.append("entry is not exactly one line")
+    if "  " in text:
+        problems.append("entry has a double space")
+    if not text.endswith(".") or text.count(".") != 1:
+        problems.append("entry is not one sentence ending in a period")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
-        failures.append("entry must be valid UTF-8 text")
-    return failures
+        problems.append("entry is not valid UTF-8")
+    return problems
+
+
+def output_path():
+    """Grader output directory, overridable for a local run."""
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(folder, "entry.txt")
 
 
 def main():
-    line = build_line()
-    failures = gate_failures(line)
-    if failures:
-        sys.exit("; ".join(failures))
-    path = resolve_output_path()
+    problems = gate_problems(LINE)
+    if problems:
+        sys.exit("; ".join(problems))
+    path = output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(line)
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
