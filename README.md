@@ -5,30 +5,24 @@
 [![reward](https://make.fun/badge/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62/bento14/forgetting-reply-49a72a62/reward.svg)](https://make.fun/competitions/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)
 
 Entry for the make.fun bounty
-[Funniest One-Line Excuse for Forgetting to Reply](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62).
+[Funniest One-Line Excuse for Forgetting to Reply](https://make.fun/competitions/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62).
 
-## The line
+## The entry
 
 ```
-I replied in my head so confidently that my thumbs filed it as sent and clocked out for the day.
+I typed the reply into my grocery list, so between the eggs and oat milk sits my heartfelt "sorry, just saw this."
 ```
 
-Ninety-six characters, one sentence. `main.py` writes exactly this
-to `/output/entry.txt`, with no trailing newline and nothing after
-it, after checking the gate itself: UTF-8 text, one to two hundred
-characters, never only whitespace.
+One line, 114 characters. `main.py` writes exactly that line to
+`/output/entry.txt` — no trailing newline, no second line — after
+checking it against the competition's own gate (UTF-8 text of 1–200
+characters, not only whitespace).
 
-## Why it lands
+## Why this line
 
-Answering a text mentally and feeling done is the relatable part.
-The twist is clerical: the thumbs act as office staff, file the
-imaginary reply as sent, and clock out. The sender was not ignored
--- they were processed by a department that had already gone home,
-which gives the excuse a concrete scene and a second punch instead
-of a stock apology.
-
-Method: twenty candidates drafted fast (copywriter: winners hide
-late in the list, clarity over cleverness, five-pass edit), then a
-criterion-sliced head-to-head gate (eval-frameworks: humor, then
-originality, then clarity, then relatability, never one blended
-score). The full list and the gate verdicts are in `CANDIDATES.md`.
+v1 answered mentally and filed it as sent — the field's most crowded
+angle, as its round-2 neighbours proved. v2 types the reply into the
+wrong place entirely: a grocery list, where the apology now sits
+between the eggs and oat milk. Concrete scene, second punch in the
+quoted "sorry, just saw this". Twenty-five candidates, the 3x
+analysis and the head-to-head gate against v1 are in `CANDIDATES.md`.
